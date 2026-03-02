@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แบบฟอร์มลงทะเบียน</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ลบขอบขาว */
+body {
+    margin: 0;
+}
+
+/* ===== Video เต็มจอ ===== */
+.video-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;        /* เต็มหน้าจอ */
+    overflow: hidden;
+}
+
+.video-banner video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* ไม่ยืดภาพ */
+    z-index: -1;
+}
+
+/* ===== ปุ่มควบคุมวิดีโอ ===== */
+.video-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+/* ===== ฟอร์มกลางจอ ===== */
+.form-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 450px;
+}
+
+.form-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+}
+
+/* Dropdown สีฟ้า */
+.form-select {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+}
+
+.form-select:focus {
+    background-color: #0b5ed7;
+    color: white;
+}
+
+.form-select option {
+    background-color: white;
+    color: black;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">Ratchanon sudram 68122818</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">หน้าหลัก</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">ข้อมูลส่วนตัว</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">บริการ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">เกี่ยวกับเรา</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="video-banner">
+
+    <video autoplay muted loop id="myVideo">
+        <source src="../../VDO/VDO/242945_small.mp4" type="video/mp4">
+    </video>
+
+    <!-- ฟอร์ม -->
+    <div class="form-wrapper">
+        <div class="card form-card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                แบบฟอร์มลงทะเบียน
+            </div>
+            <div class="card-body">
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อ-นามสกุล</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">อีเมล</label>
+                        <input type="email" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">รหัสผ่าน</label>
+                        <input type="password" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ตำแหน่ง</label>
+                        <select class="form-select">
+                            <option selected>กรุณาเลือกตำแหน่ง</option>
+                            <option>Manager</option>
+                            <option>Staff</option>
+                            <option>Intern</option>
+                        </select>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success">ลงทะเบียน</button>
+                        <button type="reset" class="btn btn-danger">ล้างข้อมูล</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มควบคุมวิดีโอ -->
+    <div class="video-controls">
+        <button class="btn btn-warning" onclick="playVideo()">เล่น</button>
+        <button class="btn btn-secondary" onclick="pauseVideo()">หยุด</button>
+    </div>
+
+</div>
+
+<script>
+var video = document.getElementById("myVideo");
+
+function playVideo() {
+    video.play();
+}
+
+function pauseVideo() {
+    video.pause();
+}
+</script>
+
+</body>
+</html>
